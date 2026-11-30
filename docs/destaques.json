@@ -1,0 +1,29 @@
+{
+  "conteudo": [
+    {
+      "id": 7,
+      "nome": "Palavrear livraria & café",
+      "ano": 2016,
+      "imagemUrl": "https://api.gynboxd.com.br/imagens/eventos/7.jpg"
+    },
+    {
+      "id": 42,
+      "nome": "Deboxe",
+      "ano": 2026,
+      "imagemUrl": "https://api.gynboxd.com.br/imagens/eventos/42.jpg"
+    },
+    {
+      "id": 63,
+      "nome": "Analloween",
+      "ano": 2026,
+      "imagemUrl": null
+    },
+    {
+      "id": 28,
+      "nome": "Nord 23",
+      "ano": 2020,
+      "imagemUrl": "https://api.gynboxd.com.br/imagens/eventos/28.jpg"
+    }
+  ],
+  "limite": 4
+}
