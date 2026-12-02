@@ -1,0 +1,4 @@
+# Saida do Maven e arquivos locais do IntelliJ
+target/
+.idea/
+*.iml
