@@ -10,6 +10,7 @@ import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
 
 import java.time.OffsetDateTime;
+import java.time.temporal.ChronoUnit;
 import java.time.ZoneId;
 import java.util.List;
 
@@ -51,7 +52,7 @@ public class ManipuladorDeErros {
                                                 List<CampoErro> campos, HttpServletRequest requisicao) {
         ErroResposta corpo = new ErroResposta(
                 status.value(), erro, mensagem, campos,
-                requisicao.getRequestURI(), OffsetDateTime.now(FUSO));
+                requisicao.getRequestURI(), OffsetDateTime.now(FUSO).truncatedTo(ChronoUnit.SECONDS));
         return ResponseEntity.status(status).body(corpo);
     }
 }

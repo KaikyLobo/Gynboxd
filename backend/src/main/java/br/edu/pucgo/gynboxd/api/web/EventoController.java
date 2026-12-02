@@ -1,6 +1,7 @@
 package br.edu.pucgo.gynboxd.api.web;
 
 import br.edu.pucgo.gynboxd.api.servico.EventoServico;
+import br.edu.pucgo.gynboxd.api.web.dto.DestaquesEnvelope;
 import br.edu.pucgo.gynboxd.api.web.dto.EventoResposta;
 import br.edu.pucgo.gynboxd.api.web.dto.PaginaResposta;
 import io.swagger.v3.oas.annotations.Operation;
@@ -28,6 +29,17 @@ public class EventoController {
             @RequestParam(required = false) Integer pagina,
             @RequestParam(required = false) Integer tamanho) {
         return servico.listar(categoria, cidade, data, pagina, tamanho);
+    }
+
+    /*
+     * Esta rota precisa ser declarada ANTES de /{id}: as duas tem o mesmo
+     * formato, e "destaques" nunca pode ser interpretado como um id.
+     */
+    @GetMapping("/destaques")
+    @Operation(summary = "Lista os eventos em alta na semana",
+            description = "Cartao resumido para o carrossel da tela Início.")
+    public DestaquesEnvelope destaques(@RequestParam(required = false) Integer limite) {
+        return servico.destaques(limite);
     }
 
     @GetMapping("/{id}")
