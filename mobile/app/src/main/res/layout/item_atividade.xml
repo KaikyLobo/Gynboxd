@@ -13,8 +13,10 @@
         android:orientation="horizontal"
         android:padding="16dp">
 
-        <View android:id="@+id/vAvatar"
+        <com.google.android.material.imageview.ShapeableImageView android:id="@+id/vAvatar"
             android:layout_width="40dp" android:layout_height="40dp"
+            android:scaleType="centerCrop"
+            app:shapeAppearanceOverlay="@style/ShapeAppearance.Gynboxd.Circulo"
             tools:background="@drawable/bg_avatar_green"/>
 
         <LinearLayout
@@ -52,10 +54,12 @@
                         android:textSize="14sp"
                         tools:text="Palavrear livraria &amp; café 2019"
                         tools:textColor="@color/text_primary"/>
-                    <TextView android:id="@+id/txtEstrelas"
+                    <RatingBar android:id="@+id/ratingNota"
+                        style="?android:attr/ratingBarStyleSmall"
                         android:layout_width="wrap_content" android:layout_height="wrap_content"
-                        android:textColor="@color/green" android:textSize="12sp"
-                        tools:text="★★★★☆"/>
+                        android:isIndicator="true" android:numStars="5" android:stepSize="0.5"
+                        android:progressTint="@color/green" android:secondaryProgressTint="@color/green"
+                        android:progressBackgroundTint="@color/divider" tools:rating="4.5"/>
                 </LinearLayout>
             </LinearLayout>
         </LinearLayout>

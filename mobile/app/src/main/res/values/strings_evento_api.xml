@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="evento_nome_padrao">Evento</string>
+    <string name="evento_local_cidade">%1$s, %2$s</string>
+    <string name="evento_categoria_cafe">Café</string>
+    <string name="evento_nota_da_atividade">avaliação na atividade</string>
+    <string name="evento_nota_media">média das avaliações</string>
+    <string name="evento_nota_media_com_total">média de\n%1$s</string>
+    <plurals name="evento_total_avaliacoes">
+        <item quantity="one">%1$s avaliação</item>
+        <item quantity="other">%1$s avaliações</item>
+    </plurals>
+    <string name="evento_erro_detalhes">Não foi possível carregar os detalhes do evento.</string>
+    <string name="evento_tentar_novamente">Tentar novamente</string>
+</resources>
