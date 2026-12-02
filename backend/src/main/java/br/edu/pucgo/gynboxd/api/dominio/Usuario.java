@@ -16,6 +16,12 @@ public class Usuario {
     @Column(name = "usuario", nullable = false, unique = true, length = 50)
     private String usuario;
 
+    @Column(length = 150, unique = true)
+    private String email;
+
+    @Column(name = "senha_hash", length = 100)
+    private String senhaHash;
+
     @Column(name = "avatar_url", length = 255)
     private String avatarUrl;
 
@@ -27,6 +33,12 @@ public class Usuario {
 
     public String getUsuario() { return usuario; }
     public void setUsuario(String usuario) { this.usuario = usuario; }
+
+    public String getEmail() { return email; }
+    public void setEmail(String email) { this.email = email; }
+
+    public String getSenhaHash() { return senhaHash; }
+    public void setSenhaHash(String senhaHash) { this.senhaHash = senhaHash; }
 
     public String getAvatarUrl() { return avatarUrl; }
     public void setAvatarUrl(String avatarUrl) { this.avatarUrl = avatarUrl; }

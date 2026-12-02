@@ -5,6 +5,8 @@ import br.edu.pucgo.gynboxd.api.web.dto.ErroResposta.CampoErro;
 import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.validation.FieldError;
+import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
@@ -34,6 +36,27 @@ public class ManipuladorDeErros {
     public ResponseEntity<ErroResposta> aoNaoEncontrar(RecursoNaoEncontradoException e,
                                                        HttpServletRequest requisicao) {
         return montar(HttpStatus.NOT_FOUND, "Não encontrado", e.getMessage(), null, requisicao);
+    }
+
+    @ExceptionHandler(CredenciaisInvalidasException.class)
+    public ResponseEntity<ErroResposta> aoFalharLogin(CredenciaisInvalidasException e,
+                                                      HttpServletRequest requisicao) {
+        return montar(HttpStatus.UNAUTHORIZED, "Não autorizado", e.getMessage(), null, requisicao);
+    }
+
+    /** Dispara quando o corpo JSON nao passa nas anotacoes de validacao. */
+    @ExceptionHandler(MethodArgumentNotValidException.class)
+    public ResponseEntity<ErroResposta> aoValidarCorpo(MethodArgumentNotValidException e,
+                                                       HttpServletRequest requisicao) {
+        List<CampoErro> campos = e.getBindingResult().getFieldErrors().stream()
+                .map(erro -> new CampoErro(erro.getField(), mensagemDe(erro)))
+                .toList();
+        return montar(HttpStatus.BAD_REQUEST, "Requisição inválida",
+                "Um ou mais parâmetros são inválidos.", campos, requisicao);
+    }
+
+    private String mensagemDe(FieldError erro) {
+        return erro.getDefaultMessage() == null ? "Valor inválido." : erro.getDefaultMessage();
     }
 
     /**
