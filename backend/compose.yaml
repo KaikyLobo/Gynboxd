@@ -1,0 +1,36 @@
+# Banco de dados do Gynboxd - apenas desenvolvimento.
+#
+# Nao e preciso rodar "docker compose up" na mao: a aplicacao sobe este arquivo
+# sozinha (dependencia spring-boot-docker-compose) e configura usuario, senha e
+# porta a partir dele.
+#
+# Diferenca para o banco/docker-compose.yml do Kaiky: aqui a pasta de migrations
+# NAO e montada em /docker-entrypoint-initdb.d. Quem cria as tabelas e o Flyway,
+# na subida da aplicacao. Se os dois criassem, o Flyway encontraria as tabelas
+# ja prontas sem a tabela de historico e pararia com erro.
+services:
+  db:
+    image: mysql:8.4
+    container_name: gynboxd-api-db
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: gynboxd
+      MYSQL_USER: gynboxd
+      MYSQL_PASSWORD: gynboxd
+      TZ: America/Sao_Paulo
+    # utf8mb4_0900_ai_ci ignora maiusculas e acentos: e o que faz o filtro
+    # ?cidade=goiania encontrar "Goiania" sem precisar de codigo no Java.
+    command: --character-set-server=utf8mb4 --collation-server=utf8mb4_0900_ai_ci --default-time-zone=-03:00
+    ports:
+      - "3307:3306"
+    volumes:
+      - gynboxd-api-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uroot", "-proot"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  gynboxd-api-data:
