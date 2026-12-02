@@ -28,7 +28,7 @@
 ## Task 3 — fechar com evidência
 - [x] Revisão independente do diff; corrigir achados importantes.
 - [x] testDebugUnitTest, assembleDebug, compileDebugAndroidTestJavaWithJavac, lintDebug e verificação de release sem HTTP/mocks.
-- [ ] Relatório por cartão com arquivos/evidências/dependências; commit, validar resultado e publicar APP/login na main conforme autorização atualizada. Não marcar cartões concluídos sem teste real exigido.
+- [x] Relatório por cartão com arquivos/evidências/dependências; commit, validar resultado e publicar APP/login na main conforme autorização atualizada. Não marcar cartões concluídos sem teste real exigido.
 
 ## Review Focus
 - Resposta inválida não pode virar lista vazia de sucesso; tipo desconhecido não pode derrubar feed.
@@ -46,3 +46,4 @@
 - Diagnóstico dos testes locais: DNS reverso do Windows renomeava o host do MockWebServer para checkhost.local, fora da whitelist de debug. O servidor de teste foi vinculado e endereçado explicitamente por 127.0.0.1; a política de produção não foi relaxada.
 - Verificação final: 34 testes locais, zero falhas; assembleDebug, compileDebugAndroidTestJavaWithJavac, lintDebug e assembleRelease passaram. aapt2 confirmou cleartextTrafficPermitted=false no recurso do APK release e BuildConfig release confirmou DEBUG=false/USE_MOCK_DATA=false. Aparelho/emulador e API real continuam indisponíveis para validação de interface ponta a ponta.
 - Atualização concorrente da main: commit 512f5dd acrescentou banco/consultas/em_alta_semana.sql. Será preservado integralmente ao integrar, sem editar o trabalho de Banco.
+- Integração: o commit 512f5dd foi incorporado sem conflitos; a diferença final para origin/main não altera backend, banco, mocks dos contratos nem os documentos de contrato. Nenhuma tarefa de outra etiqueta foi implementada.
