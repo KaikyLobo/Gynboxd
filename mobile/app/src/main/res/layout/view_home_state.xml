@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent" android:layout_height="wrap_content" android:padding="16dp">
+    <com.google.android.material.progressindicator.CircularProgressIndicator
+        android:id="@+id/progress" android:layout_width="32dp" android:layout_height="32dp"
+        android:indeterminate="true" android:contentDescription="@string/home_carregando"
+        app:indicatorColor="@color/green" app:indicatorSize="32dp" app:trackThickness="3dp"
+        app:layout_constraintStart_toStartOf="parent" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintTop_toTopOf="parent" />
+    <TextView android:id="@+id/message" android:layout_width="0dp" android:layout_height="wrap_content"
+        android:visibility="gone" android:accessibilityLiveRegion="polite" android:gravity="center"
+        android:textColor="@color/text_secondary" android:textSize="14sp"
+        app:layout_constraintStart_toStartOf="parent" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintTop_toBottomOf="@id/progress" />
+    <com.google.android.material.button.MaterialButton android:id="@+id/retry"
+        style="@style/Widget.Material3.Button.TextButton" android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:visibility="gone" android:minHeight="48dp" android:text="@string/home_retry" android:textColor="@color/green"
+        app:layout_constraintStart_toStartOf="parent" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintTop_toBottomOf="@id/message" app:layout_constraintBottom_toBottomOf="parent" />
+</androidx.constraintlayout.widget.ConstraintLayout>

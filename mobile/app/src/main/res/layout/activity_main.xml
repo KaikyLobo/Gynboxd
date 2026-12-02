@@ -74,7 +74,9 @@
 
             <TextView
                 style="@style/SectionTitle"
-                android:text="ATIVIDADE RECENTE"/>
+                android:text="@string/home_atividades"/>
+
+            <include android:id="@+id/stateAtividades" layout="@layout/view_home_state" />
 
             <androidx.recyclerview.widget.RecyclerView
                 android:id="@+id/rvAtividades"
@@ -87,7 +89,9 @@
 
             <TextView
                 style="@style/SectionTitle"
-                android:text="EM ALTA ESSA SEMANA"/>
+                android:text="@string/home_destaques"/>
+
+            <include android:id="@+id/stateDestaques" layout="@layout/view_home_state" />
 
             <androidx.recyclerview.widget.RecyclerView
                 android:id="@+id/rvDestaques"

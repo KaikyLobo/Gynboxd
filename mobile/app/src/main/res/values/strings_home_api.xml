@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="home_atividades">ATIVIDADE RECENTE</string>
+    <string name="home_destaques">EM ALTA ESSA SEMANA</string>
+    <string name="home_carregando">Carregando</string>
+    <string name="home_erro_atividades">Não foi possível carregar as atividades.</string>
+    <string name="home_erro_destaques">Não foi possível carregar os destaques.</string>
+    <string name="home_vazio_atividades">Ainda não há atividades por aqui.</string>
+    <string name="home_vazio_destaques">Nenhum destaque disponível no momento.</string>
+    <string name="home_retry">Tentar de novo</string>
+    <string name="home_atualizar">Atualizar</string>
+    <string name="home_acao_avaliou">avaliou um rolê.</string>
+    <string name="home_acao_lista">adicionou um rolê à lista “%1$s”.</string>
+    <string name="home_acao_curtiu">curtiu uma crítica de %1$s.</string>
+    <string name="home_nota">%1$.1f de 5 estrelas</string>
+    <string name="home_avatar">Foto de %1$s</string>
+</resources>
