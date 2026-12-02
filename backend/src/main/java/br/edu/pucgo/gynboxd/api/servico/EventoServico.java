@@ -7,6 +7,8 @@ import br.edu.pucgo.gynboxd.api.repositorio.EventoRepository.AgregadoDeNotas;
 import br.edu.pucgo.gynboxd.api.web.RecursoNaoEncontradoException;
 import br.edu.pucgo.gynboxd.api.web.RequisicaoInvalidaException;
 import br.edu.pucgo.gynboxd.api.web.dto.ErroResposta.CampoErro;
+import br.edu.pucgo.gynboxd.api.web.dto.DestaqueResposta;
+import br.edu.pucgo.gynboxd.api.web.dto.DestaquesEnvelope;
 import br.edu.pucgo.gynboxd.api.web.dto.EventoResposta;
 import br.edu.pucgo.gynboxd.api.web.dto.PaginaResposta;
 import org.springframework.data.domain.Page;
@@ -49,8 +51,11 @@ public class EventoServico {
         List<CampoErro> erros = new ArrayList<>();
 
         if (categoria != null && !categorias.existsBySlug(categoria)) {
-            erros.add(new CampoErro("categoria", "Valor '" + categoria + "' não existe. Use: "
-                    + String.join(", ", categorias.listarSlugs()) + "."));
+            List<String> aceitas = categorias.listarSlugs();
+            String problema = aceitas.isEmpty()
+                    ? "Valor '" + categoria + "' não existe."
+                    : "Valor '" + categoria + "' não existe. Use: " + String.join(", ", aceitas) + ".";
+            erros.add(new CampoErro("categoria", problema));
         }
 
         LocalDate dataFiltro = null;
@@ -85,6 +90,38 @@ public class EventoServico {
                 pagina1.getSize(),
                 pagina1.getTotalElements(),
                 pagina1.getTotalPages());
+    }
+
+    /**
+     * "Em alta essa semana": os eventos com mais registros nos ultimos 7 dias.
+     * Sem nenhum registro recente a lista ficaria vazia e o carrossel da home
+     * sumiria, entao nesse caso caimos para os eventos mais novos.
+     */
+    @Transactional(readOnly = true)
+    public DestaquesEnvelope destaques(Integer limite) {
+        int quantidade = limite == null ? 10 : limite;
+        if (quantidade < 1 || quantidade > 20) {
+            throw new RequisicaoInvalidaException(
+                    List.of(new CampoErro("limite", "Deve estar entre 1 e 20.")));
+        }
+
+        PageRequest paginacao = PageRequest.of(0, quantidade);
+        List<Long> ids = eventos.idsEmAlta(LocalDate.now().minusDays(7), paginacao);
+        if (ids.isEmpty()) {
+            ids = eventos.idsMaisRecentes(paginacao);
+        }
+
+        // findAllById nao preserva a ordem dos ids, entao reordenamos aqui.
+        Map<Long, Evento> porId = eventos.findAllById(ids).stream()
+                .collect(Collectors.toMap(Evento::getId, Function.identity()));
+
+        List<DestaqueResposta> conteudo = ids.stream()
+                .map(porId::get)
+                .filter(e -> e != null)
+                .map(e -> new DestaqueResposta(e.getId(), e.getNome(), e.getAno(), e.getImagemUrl()))
+                .toList();
+
+        return new DestaquesEnvelope(conteudo, quantidade);
     }
 
     @Transactional(readOnly = true)
