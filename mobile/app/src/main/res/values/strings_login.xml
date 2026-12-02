@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="login_tagline">Seu guia de rolês em Goiânia.</string>
+    <string name="login_titulo">Bom te ver por aqui.</string>
+    <string name="login_subtitulo">Entre para avaliar, salvar favoritos e registrar seus rolês.</string>
+    <string name="login_email">E-mail</string>
+    <string name="login_senha">Senha</string>
+    <string name="login_entrar">Entrar</string>
+    <string name="login_explorar">Explorar sem entrar</string>
+    <string name="login_ou">ou</string>
+    <string name="login_rodape">Descubra Goiânia no seu ritmo.</string>
+    <string name="login_email_obrigatorio">Informe seu e-mail.</string>
+    <string name="login_email_invalido">Digite um e-mail válido.</string>
+    <string name="login_senha_obrigatoria">Informe sua senha.</string>
+    <string name="login_acesso_em_breve">O acesso à conta estará disponível em breve. Enquanto isso, você pode explorar o app sem entrar.</string>
+</resources>
