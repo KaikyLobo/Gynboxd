@@ -5,6 +5,8 @@ Projeto integrador de ADS da PUC Goiás.
 
 - **Protótipo navegável (Figma):** https://www.figma.com/design/ODLbdXuW6JyRj4dY58BtB1/Gynboxd?node-id=0-1&t=V78Kj7z509fiIWPg-1
 - **Documento de escopo:** [`documentacao/Gynboxd_Documento_de_Escopo.docx`](documentacao/Gynboxd_Documento_de_Escopo.docx)
+  
+- DER DO BANCO DE DADOS ![DER do banco](documentacao/DER.png)
 
 > Este README é o guia do projeto. Antes de criar uma tela nova ou mexer em algo
 > compartilhado (cores, tema, barra de baixo), leia as seções **3** e **4**.
